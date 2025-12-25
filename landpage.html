@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECHODUST - Echoes are never silent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fontes futuristas e minimalistas -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --glow-blue: #4fd1ff;
+            --lava-orange: #ff5e1a;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: #020617;
+            margin: 0;
+            overflow-x: hidden;
+            color: white;
+        }
+
+        h1, .font-futuristic {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.15em;
+        }
+
+        /* Efeito de brilho no texto principal */
+        .text-glow-blue {
+            text-shadow: 0 0 20px rgba(79, 209, 255, 0.6), 0 0 40px rgba(79, 209, 255, 0.3);
+            color: #e2f8ff;
+        }
+
+        /* Background Video and Overlays */
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -10;
+            filter: saturate(0.8) brightness(0.7);
+        }
+
+        .vignette {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.8) 100%);
+            z-index: -9;
+            pointer-events: none;
+        }
+
+        .bottom-glow {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30vh;
+            background: linear-gradient(to top, rgba(255, 94, 26, 0.15), transparent);
+            z-index: -8;
+            pointer-events: none;
+        }
+
+        /* Botão Steam Estilizado */
+        .btn-steam {
+            background: linear-gradient(90deg, #ff5e1a 0%, #ff8c00 100%);
+            box-shadow: 0 0 20px rgba(255, 94, 26, 0.4);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .btn-steam:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(255, 94, 26, 0.6);
+            filter: brightness(1.1);
+        }
+
+        /* Glassmorphism para os cards de mídia */
+        .media-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .media-card:hover {
+            border-color: rgba(79, 209, 255, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Animações */
+        @keyframes reveal {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .animate-reveal {
+            animation: reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .delay-1 { animation-delay: 0.3s; }
+        .delay-2 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Video Background (Usando um vídeo de montanhas escuras que remete ao cenário da imagem) -->
+    <video autoplay loop muted playsinline id="bg-video">
+        <source src="v4.mp4" type="video/mp4">
+    </video>
+    <div class="vignette"></div>
+    <div class="bottom-glow"></div>
+
+    <!-- Header / Navbar -->
+    <header class="p-8 flex justify-between items-center z-10">
+        <div class="flex items-center space-x-4 opacity-90">
+            <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="font-futuristic text-xl tracking-[0.3em]">ECHODUST</span>
+        </div>
+
+        <nav class="hidden lg:flex space-x-12 text-sm font-medium tracking-[0.2em] opacity-60">
+            <a href="#" class="hover:opacity-100 transition-opacity uppercase">Story</a>
+            <a href="#" class="hover:opacity-100 transition-opacity uppercase">Features</a>
+            <a href="#" class="hover:opacity-100 transition-opacity uppercase">Media</a>
+            <a href="#" class="hover:opacity-100 transition-opacity uppercase">Community</a>
+        </nav>
+
+        <div class="flex items-center space-x-3 bg-white/5 border border-white/10 px-4 py-1.5 rounded-sm backdrop-blur-md">
+            <span class="text-xs uppercase tracking-widest opacity-70">Rui</span>
+            <div class="w-8 h-8 rounded bg-orange-500/20 border border-orange-500/40 flex items-center justify-center overflow-hidden">
+                <img src="r.PNG" alt="User">
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-grow flex flex-col justify-center items-center relative px-6 py-20">
+        
+        <!-- Big Title Section -->
+        <div class="text-center animate-reveal">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-glow-blue leading-none mb-4">
+                ECHOES ARE<br>NEVER SILENT
+            </h1>
+        </div>
+
+        <!-- Bottom Layout -->
+        <div class="absolute bottom-10 left-0 w-full px-8 flex flex-col md:flex-row items-end justify-between gap-8">
+            
+            <!-- Left: Trailer & Steam -->
+            <div class="animate-reveal delay-1 flex flex-col space-y-4 max-w-xs w-full">
+                <!-- Trailer Card -->
+                <div class="media-card rounded-lg overflow-hidden group cursor-pointer">
+                    <div class="relative aspect-video">
+                        <img src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&q=80&w=400" alt="Trailer" class="object-cover w-full h-full opacity-60 group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-12 h-12 rounded-full border border-white/40 flex items-center justify-center backdrop-blur-sm group-hover:bg-white/10 transition-colors">
+                                <div class="w-0 h-0 border-t-[8px] border-t-transparent border-l-[12px] border-l-white border-b-[8px] border-b-transparent ml-1"></div>
+                            </div>
+                        </div>
+                        <div class="absolute bottom-3 left-4 text-[10px] uppercase tracking-[0.3em] font-bold">Watch Trailer</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex space-x-2">
+                    <button class="btn-steam flex-grow py-3 px-4 rounded flex items-center justify-center space-x-3">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M11.979 0c-4.321 0-8.113 2.761-9.45 6.588l5.242 2.162c.762-.489 1.667-.777 2.641-.777 2.375 0 4.35 1.705 4.764 3.963l5.856 2.413c.045-.441.071-.888.071-1.343 0-7.183-5.817-13.006-13.124-13.006zm-7.643 12.564c-1.353.189-2.336 1.442-2.336 2.822 0 1.571 1.282 2.853 2.853 2.853s2.853-1.282 2.853-2.853c0-.142-.011-.281-.031-.417l-3.339-2.405zm4.887 2.388c0 1.054-.855 1.909-1.909 1.909s-1.909-.855-1.909-1.909.855-1.909 1.909-1.909 1.909.855 1.909 1.909z"/>
+                        </svg>
+                        <span class="text-xs">Buy on Steam</span>
+                    </button>
+                    <button class="bg-white/10 hover:bg-white/20 border border-white/20 p-3 rounded transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.551h-13.051M0 12.6h9.75v9.451L0 20.701m10.949-8.101H24V24l-13.051-2.1z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Center: Descriptive Text -->
+            <div class="animate-reveal delay-2 text-center md:absolute md:left-1/2 md:-translate-x-1/2 md:bottom-0">
+                <div class="text-[10px] uppercase tracking-[0.5em] text-white/40 mb-2">Uncover the mystery of</div>
+                <div class="text-xs uppercase tracking-[0.4em] font-medium max-w-xs mx-auto leading-relaxed">
+                    NYX-47 IN A CINEMATIC SCI-FI SURVIVAL JOURNEY
+                </div>
+                <!-- Progress Indicator like in the image -->
+                <div class="mt-6 flex items-center justify-center space-x-4">
+                    <div class="h-[1px] w-12 bg-white/20"></div>
+                    <div class="flex space-x-2">
+                        <div class="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_#4fd1ff]"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                        <div class="w-1.5 h-1.5 rounded-full bg-white/10"></div>
+                    </div>
+                    <div class="h-[1px] w-12 bg-white/20"></div>
+                </div>
+            </div>
+
+            <!-- Right: Thumbnail / Additional UI -->
+            <div class="hidden md:block animate-reveal delay-2">
+                <div class="media-card w-40 aspect-square rounded-sm overflow-hidden p-1">
+                    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=200" alt="Planet" class="w-full h-full object-cover opacity-80">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Simple Hover Interactivity -->
+    <script>
+        // Adiciona um leve efeito de paralaxe ao vídeo baseado no mouse
+        document.addEventListener('mousemove', (e) => {
+            const video = document.getElementById('bg-video');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            video.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+    </script>
+</body>
+</html>
